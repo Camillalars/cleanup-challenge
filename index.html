@@ -1,33 +1,396 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data Cleaning Kaizen</title><style>
-:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#eef4ff;background:#08152b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#203f76 0%,transparent 40%),#08152b;min-height:100vh}.wrap{max-width:1080px;margin:auto;padding:28px 20px 70px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:42px;gap:15px}.brand{font-weight:900;letter-spacing:.1em;color:#9bd8ff;font-size:13px}.tag{border:1px solid #456083;padding:8px 13px;border-radius:30px;font-size:12px;color:#c5d6ef}.hero{text-align:center;padding:35px 0}.eyebrow{color:#7ee3ca;font-size:12px;letter-spacing:.18em;font-weight:800}h1{font-size:clamp(34px,6vw,66px);letter-spacing:-.05em;line-height:1.04;margin:16px 0}h2{font-size:clamp(24px,4vw,36px);margin:10px 0 20px}p{color:#bdcbe2;line-height:1.65}.card{background:#112543;border:1px solid #29456c;border-radius:22px;padding:26px;margin:18px 0;box-shadow:0 12px 30px #030e2433}.panel{max-width:690px;margin:20px auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}.stat{background:#172f51;padding:21px;border-radius:17px;border:1px solid #315078}.stat strong{font-size:28px;display:block;margin:10px 0 3px;color:#fff}.stat span{color:#a7bfdc;font-size:13px}label{display:block;color:#dbe8fb;font-weight:700;margin:19px 0 8px}input,select{width:100%;padding:14px 15px;border-radius:12px;border:1px solid #4a678b;background:#091b34;color:white;font:inherit}input:focus,select:focus{outline:2px solid #6bd5ee}.btn{border:0;border-radius:12px;padding:14px 20px;background:#74e4c2;color:#092238;font-weight:900;cursor:pointer;font-size:15px}.btn.secondary{background:#244367;color:#e8f4ff}.btn.danger{background:#d94f5c;color:#fff}.btn:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.muted{color:#91a9c8;font-size:13px}.note{border-left:3px solid #74e4c2;padding:10px 15px;background:#183353;border-radius:0 9px 9px 0;color:#d6e5f7;margin:17px 0}.steps{padding-left:23px;color:#e3edfb;line-height:1.9}.steps li{padding-left:6px}.hide{display:none!important}.bigtitle{font-size:clamp(35px,6vw,65px);font-weight:950;color:#82e8ce;letter-spacing:-.04em}.center{text-align:center}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:13px 10px;text-align:left;border-bottom:1px solid #314b6d}th{color:#90c7e9}td{color:#e4edfa}.scroll{overflow-x:auto}.pill{display:inline-block;background:#244c70;padding:7px 12px;border-radius:20px;color:#b5edff;font-size:12px;font-weight:800}.mini{font-size:12px;color:#9eb8d4}.quote{font-size:18px;font-style:italic;color:#cce9f1}.divider{height:1px;background:#29466b;margin:25px 0}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}details{margin-top:16px;border:1px solid #3c597e;border-radius:12px;padding:12px 16px}summary{cursor:pointer;color:#a6e8f2;font-weight:800}.warning{background:#3a2a27;border-color:#785a44}.warning p{color:#f7d9bb}@media(max-width:600px){.wrap{padding:20px 13px}.card{padding:18px}.top{margin-bottom:10px}}
-</style><body><main class="wrap"><header class="top"><div class="brand">✦ OPP / DATA CLEANING KAIZEN</div><div class="tag">DATA CLEANING KAIZEN</div></header><div id="app"></div></main><script>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Outlook Clean-Up Challenge</title><style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#eef4ff;background:#08152b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#203f76 0%,transparent 40%),#08152b;min-height:100vh}.wrap{max-width:1080px;margin:auto;padding:28px 20px 70px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:42px;gap:15px}.brand{font-weight:900;letter-spacing:.1em;color:#9bd8ff;font-size:13px}.tag{border:1px solid #456083;padding:8px 13px;border-radius:30px;font-size:12px;color:#c5d6ef}.hero{text-align:center;padding:35px 0}.eyebrow{color:#7ee3ca;font-size:12px;letter-spacing:.18em;font-weight:800}h1{font-size:clamp(34px,6vw,66px);letter-spacing:-.05em;line-height:1.04;margin:16px 0}h2{font-size:clamp(24px,4vw,36px);margin:10px 0 20px}p{color:#bdcbe2;line-height:1.65}.card{background:#112543;border:1px solid #29456c;border-radius:22px;padding:26px;margin:18px 0;box-shadow:0 12px 30px #030e2433}.panel{max-width:690px;margin:20px auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}.stat{background:#172f51;padding:21px;border-radius:17px;border:1px solid #315078}.stat strong{font-size:28px;display:block;margin:10px 0 3px;color:#fff}.stat span{color:#a7bfdc;font-size:13px}label{display:block;color:#dbe8fb;font-weight:700;margin:19px 0 8px}input,select{width:100%;padding:14px 15px;border-radius:12px;border:1px solid #4a678b;background:#091b34;color:white;font:inherit}input:focus,select:focus{outline:2px solid #6bd5ee}.btn{border:0;border-radius:12px;padding:14px 20px;background:#74e4c2;color:#092238;font-weight:900;cursor:pointer;font-size:15px}.btn.secondary{background:#244367;color:#e8f4ff}.btn:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.muted{color:#91a9c8;font-size:13px}.note{border-left:3px solid #74e4c2;padding:10px 15px;background:#183353;border-radius:0 9px 9px 0;color:#d6e5f7;margin:17px 0}.steps{padding-left:23px;color:#e3edfb;line-height:1.9}.steps li{padding-left:6px}.hide{display:none!important}.bigtitle{font-size:clamp(35px,6vw,65px);font-weight:950;color:#82e8ce;letter-spacing:-.04em}.center{text-align:center}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:13px 10px;text-align:left;border-bottom:1px solid #314b6d}th{color:#90c7e9}td{color:#e4edfa}.scroll{overflow-x:auto}.pill{display:inline-block;background:#244c70;padding:7px 12px;border-radius:20px;color:#b5edff;font-size:12px;font-weight:800}.mini{font-size:12px;color:#9eb8d4}.quote{font-size:18px;font-style:italic;color:#cce9f1}.divider{height:1px;background:#29466b;margin:25px 0}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}details{margin-top:16px;border:1px solid #3c597e;border-radius:12px;padding:12px 16px}summary{cursor:pointer;color:#a6e8f2;font-weight:800}.warning{background:#3a2a27;border-color:#785a44}.warning p{color:#f7d9bb}@media(max-width:600px){.wrap{padding:20px 13px}.card{padding:18px}.top{margin-bottom:10px}}
+
+/* Organizer dashboard: distinct sections and more breathing room */
+.admin-view{display:flex;flex-direction:column;gap:26px}
+.admin-view>.sectionhead{padding:10px 0 15px;border-bottom:1px solid #355477;gap:24px}
+.admin-view>.sectionhead h1{font-size:clamp(34px,5vw,52px);margin:10px 0}
+.admin-view>.sectionhead p{margin:0}
+.admin-view>.sectionhead .actions{margin-top:0}
+.admin-view>.grid{gap:18px}
+.admin-view>.card{margin:0;padding:30px 32px;border-radius:22px}
+.admin-view>.card h2{margin:0 0 15px;font-size:26px}
+.admin-view>.card .sectionhead{margin-bottom:18px}
+.admin-view>.card .sectionhead h2{margin:0}
+.admin-view>.card .mini{margin:0 0 22px;line-height:1.6}
+.admin-view>.card .grid{gap:16px}
+.admin-view .stat{padding:22px;min-width:0}
+.admin-view .stat strong{overflow-wrap:anywhere}
+.admin-view>.card:nth-of-type(1){background:#112e46;border-color:#33718c;border-top:4px solid #6cc9ed}
+.admin-view>.card:nth-of-type(2){background:#182c47;border-color:#49658d;border-top:4px solid #a7a0ff}
+.admin-view>.participant-register{background:#172d39;border-color:#477f78;border-top:4px solid #7de3c0}
+.admin-view>.card:nth-of-type(4){background:#192b47;border-color:#4c6994;border-top:4px solid #e6b96c}
+.admin-view>.card.warning{background:#352b30;border-color:#805d5c;border-top:4px solid #e4a77c}
+/* Participant overview */
+.admin-view>.participant-register{background:#152f3b;border:1px solid #416b78;border-top:4px solid #83c8d3}
+.admin-view>.participant-register .scroll{background:#102632;border:1px solid #355563;border-radius:14px;overflow:auto}
+.admin-view>.participant-register table th{background:#244653;color:#e4f8fa}
+.admin-view>.participant-register table tbody tr:nth-child(even){background:#ffffff07}
+.admin-view>.participant-register h2{color:#d8f6f7}
+
+.admin-view table th{background:#203d5d;white-space:nowrap;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.admin-view table tbody tr:nth-child(even){background:#ffffff08}
+.admin-view table tbody tr:hover{background:#ffffff10}
+.admin-view table td,.admin-view table th{padding:15px 13px}
+.admin-view>.actions{margin-top:0;padding-top:10px;border-top:1px solid #355477}
+@media(max-width:600px){.admin-view{gap:18px}.admin-view>.card{padding:22px 18px}.admin-view>.sectionhead{padding-bottom:18px}.admin-view>.card h2{font-size:23px}}
+
+.admin-view>.participant-register{background:#122c38!important;border:1px solid #3c7280!important;border-top:4px solid #78c9c4!important;padding:34px!important}
+.participant-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:25px}
+.participant-heading h2{margin:8px 0!important;color:#e5fbf8!important}
+.participant-heading .mini{margin:0!important;color:#b1d0d5}
+.register-count{padding:10px 15px;border-radius:999px;background:#224854;border:1px solid #467c83;color:#bdf1e8;font-weight:800;font-size:13px}
+.admin-view>.participant-register .scroll{border:1px solid #355966;border-radius:15px;overflow-x:auto;background:#0d2430}
+.admin-view>.participant-register table{border-collapse:separate;border-spacing:0;min-width:660px}
+.admin-view>.participant-register table th{background:#254854!important;color:#c7e9ed!important;padding:18px 17px;font-size:11px}
+.admin-view>.participant-register table td{padding:17px;border-bottom:1px solid #294955}
+.admin-view>.participant-register table tbody tr:nth-child(even){background:#173340}
+.admin-view>.participant-register table tbody tr:hover{background:#214554}
+.participant-name{font-weight:800;color:#f0fbff}
+.team-chip{display:inline-block;padding:6px 11px;border-radius:8px;background:#29445b;color:#b7dfff;font-size:12px;font-weight:800}
+.status-chip{display:inline-block;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;white-space:nowrap}
+.status-chip.done{background:#194b40;color:#a5f2d5}
+.status-chip.waiting{background:#54422c;color:#ffe0a6}
+.admin-view>.participant-register .numeric{font-variant-numeric:tabular-nums;font-weight:700}
+.empty-register{text-align:center;padding:35px!important;color:#b5d3d9!important}
+@media(max-width:600px){.admin-view>.participant-register{padding:20px 14px!important}.participant-heading{gap:12px}}
+
+/* Presentation: visually distinct, projector-friendly sections */
+.presentation-view{display:flex;flex-direction:column;gap:25px}
+.presentation-view .hero{margin:0;padding:38px 34px;border:1px solid #426b94;background:linear-gradient(125deg,#142c50,#173e58);border-radius:24px}
+.presentation-view .hero h1{font-size:clamp(32px,4.7vw,54px);line-height:1.13}
+.presentation-tabs{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:9px;background:#10273d;border:1px solid #355875;border-radius:16px;align-self:center}
+.presentation-tabs .btn{min-width:190px}
+.presentation-impact{padding:27px;background:#102f42;border:1px solid #3c7c89;border-top:4px solid #79d6d1;border-radius:22px}
+.presentation-impact .section-label,.presentation-teams .section-label,.presentation-efficiency .section-label{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#b1dbe7;margin-bottom:8px}
+.presentation-impact h2,.presentation-teams h2,.presentation-efficiency h2{margin:0 0 20px;font-size:clamp(23px,3vw,30px)}
+.presentation-impact .grid{gap:16px}
+.presentation-impact .stat{background:#173f50;border:1px solid #3e7481;padding:25px 19px;border-radius:17px}
+.presentation-impact .stat strong{font-size:clamp(26px,3.8vw,42px);color:#eaffff}
+.presentation-impact .stat span{color:#bce5e8}
+.presentation-teams{background:#192d49;border:1px solid #4b648d;border-top:4px solid #ada4f8;border-radius:22px;padding:29px}
+.presentation-team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.presentation-team{background:#213957;border:1px solid #48668b;border-radius:17px;padding:23px;min-width:0}
+.presentation-team:nth-child(3n+2){background:#233b4a;border-color:#487b7e}
+.presentation-team:nth-child(3n){background:#30344f;border-color:#6a648b}
+.presentation-team .team-name{font-size:23px;font-weight:850;margin:0 0 9px}
+.presentation-team .team-identity{font-size:17px;font-weight:750;color:#e3ddff;margin:0 0 20px;min-height:44px}
+.presentation-team .team-numbers{display:grid;gap:9px;border-top:1px solid #ffffff24;padding-top:15px}
+.presentation-team .team-numbers div{display:flex;justify-content:space-between;gap:12px;color:#c5d8ed}
+.presentation-team .team-numbers b{color:white;white-space:nowrap}
+.presentation-efficiency{background:#172f3d;border:1px solid #467987;border-top:4px solid #e8bf77;border-radius:22px;padding:30px}
+.presentation-efficiency p{color:#c2d7e1;line-height:1.6}
+.presentation-efficiency .scroll{border:1px solid #456b77;border-radius:14px;overflow-x:auto;background:#102936}
+.presentation-efficiency table{width:100%;border-collapse:collapse;min-width:620px}
+.presentation-efficiency th{background:#294b58;color:#e0f6f7;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.presentation-efficiency th,.presentation-efficiency td{padding:18px 15px;text-align:left;border-bottom:1px solid #345363}
+.presentation-efficiency tr:nth-child(even) td{background:#ffffff08}
+.presentation-efficiency .rank-first{color:#ffe0a0;font-weight:800}
+.presentation-view>.actions{justify-content:center;padding:15px 0 0;border-top:1px solid #34536d}
+@media(max-width:600px){.presentation-view{gap:17px}.presentation-view .hero,.presentation-impact,.presentation-teams,.presentation-efficiency{padding:21px 17px}.presentation-tabs{width:100%}.presentation-tabs .btn{min-width:0;flex:1}.presentation-team-grid{grid-template-columns:1fr}}
+
+/* Impact story cards for presentation mode */
+.impact-attendance{display:inline-flex;gap:12px;align-items:center;flex-wrap:wrap;background:#173f50;border:1px solid #477f88;border-radius:999px;padding:10px 18px;color:#d9f3f5;font-weight:700;margin-bottom:20px}
+.impact-attendance span{opacity:.55}
+.impact-story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.impact-story{background:#173f50;border:1px solid #4b7e88;border-radius:19px;padding:28px 20px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.impact-story:nth-child(2){background:#193c4b;border-color:#548a86}
+.impact-story:nth-child(3){background:#243a55;border-color:#647f9b}
+.impact-icon{font-size:30px}
+.impact-story strong{font-size:clamp(28px,3.8vw,48px);line-height:1.1;color:#efffff;overflow-wrap:anywhere}
+.impact-story h3{margin:0;font-size:19px;color:#e5f7fb}
+.impact-perspective{font-size:17px;font-weight:800;color:#b1f0e2;margin-top:8px}
+.impact-note{font-size:12px;color:#b3cbd3;margin:0}
+.impact-quote{color:#c4e1e9;font-size:15px;line-height:1.55;margin:10px 0 0}
+.impact-finale{text-align:center;font-size:clamp(19px,2.4vw,27px);font-weight:800;color:#e9ffff;margin-top:28px}
+@media(max-width:720px){.impact-story-grid{grid-template-columns:1fr}.impact-story{padding:22px}}
+
+/* Participant result: clearly separated celebration, achievements and team area */
+.result-view{display:flex;flex-direction:column;gap:24px}
+.result-view>.hero,.result-view>.card{margin:0}
+.result-identity{background:linear-gradient(130deg,#193657 0%,#123d4a 100%);border:1px solid #458f9a;border-top:5px solid #77e2c5;border-radius:24px;padding:46px 28px 42px}
+.result-identity .bigtitle{margin:20px auto 16px;line-height:1.13;text-shadow:0 2px 20px #071a2c}
+.result-identity .quote{max-width:680px;margin:12px auto 0;color:#e3f7f5}
+.result-personal{background:#152c4b;border-color:#446c9a;border-top:5px solid #83b9ff;padding:32px}
+.result-personal h2{color:#e4f0ff;margin:0 0 23px}
+.result-personal .stat{background:#1c3a5c;border-color:#456d98}
+.result-personal .muted{margin:22px 0 0;padding-top:16px;border-top:1px solid #355477}
+.result-team-identity{background:linear-gradient(130deg,#2c2d4d,#203950);border:1px solid #7770a4;border-top:5px solid #c1a8ff;padding:35px 24px}
+.result-team-identity .eyebrow{color:#d5c1ff}
+.result-team-identity .bigtitle{color:#e4d7ff;margin:16px auto}
+.result-team-stats{background:#17363d;border-color:#477f82;border-top:5px solid #80d5cc;padding:32px}
+.result-team-stats h2{color:#dffbf4;margin:0 0 22px}
+.result-team-stats .stat{background:#1c444b;border-color:#477b7d}
+.result-team-stats .divider{background:#487477;margin:32px 0}
+.result-team-stats .scroll{border:1px solid #48777d;border-radius:14px;background:#102e36}
+.result-team-stats th{background:#23505a;color:#e0f9f4}
+.result-team-stats tr:nth-child(even) td{background:#ffffff07}
+.result-team-stats td,.result-team-stats th{padding:16px 13px}
+.result-actions{justify-content:center;padding:8px 0 0;margin:0}
+.result-view>.muted{margin:0;text-align:center}
+@media(max-width:600px){.result-view{gap:17px}.result-identity{padding:32px 18px}.result-personal,.result-team-stats{padding:23px 18px}.result-team-identity{padding:27px 18px}}
+
+/* Keyboard-only numeric entry: remove browser spinner controls. */
+input[type="number"]{-moz-appearance:textfield;appearance:textfield}
+input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;display:none}
+/* Celebration shown only after a participant submits final results. */
+.result-identity{position:relative;overflow:hidden;isolation:isolate}
+.result-identity>*{position:relative;z-index:2}
+.result-identity.celebrate{animation:revealPanel .7s ease-out both}
+.result-identity.celebrate .bigtitle{animation:titleReveal .9s cubic-bezier(.2,1.3,.35,1) .18s both}
+.result-identity.celebrate .quote{animation:quoteReveal .7s ease-out .65s both}
+.confetti-piece{position:absolute!important;z-index:1!important;top:-18px;width:9px;height:16px;border-radius:2px;pointer-events:none;opacity:0;animation:confettiFall var(--duration,2.7s) linear var(--delay,0s) forwards}
+@keyframes revealPanel{from{opacity:.5;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes titleReveal{from{opacity:0;transform:scale(.75) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes quoteReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes confettiFall{0%{opacity:0;transform:translate3d(0,-10px,0) rotate(0)}12%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate3d(var(--drift,20px),460px,0) rotate(var(--spin,480deg))}}
+@media(prefers-reduced-motion:reduce){.result-identity.celebrate,.result-identity.celebrate .bigtitle,.result-identity.celebrate .quote,.confetti-piece{animation:none!important}.confetti-piece{display:none}}
+
+/* Finishing touches: guided reveal, readable counters, team story and podium */
+.reveal-screen{max-width:760px;margin:40px auto;text-align:center;padding:44px 25px;background:linear-gradient(145deg,#153f55,#212b58);border:1px solid #6c9eb2;border-radius:26px}
+.reveal-screen .reveal-symbol{font-size:52px;margin:15px}.reveal-screen h1{font-size:clamp(29px,5vw,49px)}
+.reveal-progress{height:7px;max-width:390px;background:#31546c;border-radius:10px;margin:25px auto;overflow:hidden}.reveal-progress>div{height:100%;width:0;background:#7de3c0;animation:fillReveal 2.2s ease-out forwards}
+@keyframes fillReveal{to{width:100%}}
+.team-impact-story{background:#193d4a;border:1px solid #477f86;border-radius:15px;padding:17px 20px;margin:15px 0 24px;color:#e3faf7;font-weight:700;line-height:1.55}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:18px 0 26px}.podium-person{background:#1b3c58;border:1px solid #4b7395;border-radius:16px;padding:17px 10px;text-align:center;min-width:0}.podium-person:first-child{background:#3c364f;border-color:#c5a96e}.podium-person .medal{font-size:30px}.podium-person b{display:block;overflow-wrap:anywhere;margin:8px 0 5px}.podium-person small{color:#c1d9e9}
+.count-up{font-variant-numeric:tabular-nums}
+.presentation-reveal-controls{display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap;margin:8px 0 16px}.presentation-reveal-controls .mini{margin:0}
+.presentation-impact .impact-story.is-hidden{visibility:hidden;opacity:0;transform:scale(.97)}.presentation-impact .impact-story{transition:opacity .45s,filter .45s,transform .45s}
+.btn{transition:transform .16s ease,filter .16s ease}.btn:active{transform:scale(.97)}@media(hover:hover){.btn:hover{filter:brightness(1.09)}}
+@media(max-width:600px){.podium{grid-template-columns:1fr}.reveal-screen{margin:18px auto;padding:30px 16px}}
+@media(prefers-reduced-motion:reduce){.reveal-progress>div{animation:none;width:100%}.presentation-impact .impact-story,.btn{transition:none}}
+</style><body><main class="wrap"><header class="top"><div class="brand">✦ OPP / DATA CLEANING KAIZEN</div><div class="tag">OUTLOOK CLEAN-UP CHALLENGE</div></header><div id="app"></div></main><script>
 const SUPABASE_URL='https://lyfgcqtqcpnpditkwhli.supabase.co',SUPABASE_KEY='sb_publishable_pLHU9_aK5gpcdysNXNBKOw_4-yKA4w5';
-const TEAMS=['OPPG','OPPR','OPPC','OPPT','OPPL','OPPO'];let db={participants:[],teams:TEAMS},current=localStorage.getItem('opp-cleanup-current-v1')||'',screen='home',busy=false;const app=document.getElementById('app');
+const TEAMS=['OPPG','OPPR','OPPC','OPPT','OPPL','OPPO'];
+let db={participants:[],teams:TEAMS},current=localStorage.getItem('opp-cleanup-current-v1')||'',screen='home',presentationTab='total',presentationRevealStep=0,busy=false;
+const app=document.getElementById('app');
 const headers={'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'};
-async function api(path,options={}){let r=await fetch(SUPABASE_URL+'/rest/v1/'+path,{...options,headers:{...headers,...(options.headers||{})}});if(!r.ok){let body=await r.text();throw new Error(body||('Supabase error '+r.status))}if(r.status===204)return null;return r.json()}
+async function api(path,options={}){const r=await fetch(SUPABASE_URL+'/rest/v1/'+path,{...options,headers:{...headers,...(options.headers||{})}});if(!r.ok)throw new Error(await r.text()||('Database error '+r.status));return r.status===204?null:r.json()}
 const fromRow=r=>({id:String(r.id),name:r.name,team:r.team,beforeItems:r.before_items??undefined,beforeKb:r.before_kb??undefined,afterItems:r.after_items??undefined,afterKb:r.after_kb??undefined,rules:r.rules??undefined,completedAt:r.completed_at??undefined});
-async function reload(){let rows=await api('participants?select=id,name,team,before_items,before_kb,after_items,after_kb,rules,completed_at&order=name.asc');db.participants=rows.map(fromRow);db.teams=TEAMS}
+async function reload(){const rows=await api('participants?select=id,name,team,before_items,before_kb,after_items,after_kb,rules,completed_at&order=name.asc&limit=10000');db.participants=rows.map(fromRow);db.teams=TEAMS}
 async function updateParticipant(p,values){await api('participants?id=eq.'+encodeURIComponent(p.id),{method:'PATCH',headers:{'Prefer':'return=minimal'},body:JSON.stringify(values)});await reload()}
 function showError(e){console.error(e);alert('Could not connect to the shared results database. Please try again.\n\n'+(e.message||e))}
-async function resetAll(){if(busy)return;let count=db.participants.length;if(!confirm('Do you want to permanently delete ALL '+count+' participant records and start from scratch?'))return;try{busy=true;await api('participants?id=not.is.null',{method:'DELETE',headers:{'Prefer':'return=minimal'}});current='';localStorage.removeItem('opp-cleanup-current-v1');await reload();alert('All participant data has been deleted.');screen='admin';render()}catch(e){showError(e)}finally{busy=false}}
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const n=v=>Number(v)||0,fmt=v=>Math.round(v).toLocaleString('en-US'),mb=v=>v/1024,gb=v=>v/1048576;const size=v=>v>=1048576?gb(v).toFixed(2)+' GB':mb(v).toFixed(1)+' MB';const pct=(a,b)=>a>0?(100*(a-b)/a).toFixed(1)+'%':'—';const diff=p=>({items:n(p.beforeItems)-n(p.afterItems),kb:n(p.beforeKb)-n(p.afterKb),rules:n(p.rules)});const complete=p=>p.afterItems!==undefined&&p.afterKb!==undefined&&p.rules!==undefined;const completed=()=>db.participants.filter(complete);const get=()=>db.participants.find(p=>p.id===current);const setUser=id=>{current=id;localStorage.setItem('opp-cleanup-current-v1',id)};const button=(txt,fn,cls='')=>`<button class="btn ${cls}" onclick="${fn}">${txt}</button>`;
+async function resetAll(){if(busy)return;if(!confirm('Permanently delete ALL '+db.participants.length+' participant records?'))return;try{busy=true;await api('participants?id=not.is.null',{method:'DELETE',headers:{'Prefer':'return=minimal'}});current='';localStorage.removeItem('opp-cleanup-current-v1');await reload();screen='admin';render()}catch(e){showError(e)}finally{busy=false}}
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const n=v=>Number(v)||0,fmt=v=>Math.round(v).toLocaleString('en-US'),mb=v=>v/1024,gb=v=>v/1048576;const size=v=>v>=1048576?gb(v).toFixed(2)+' GB':mb(v).toFixed(1)+' MB';const pct=(a,b)=>a>0?(100*(a-b)/a).toFixed(1)+'%':'—';const diff=p=>({items:n(p.beforeItems)-n(p.afterItems),kb:n(p.beforeKb)-n(p.afterKb),rules:n(p.rules)});const complete=p=>p.afterItems!==undefined&&p.afterKb!==undefined&&p.rules!==undefined;const completed=()=>db.participants.filter(complete);const get=()=>db.participants.find(p=>p.id===current);const setUser=id=>{current=id;localStorage.setItem(USER,id)};const button=(txt,fn,cls='')=>`<button class="btn ${cls}" onclick="${fn}">${txt}</button>`;
 const searchGuide=`<details><summary>📧 Show me how to create the All Emails Search Folder</summary><ol class="steps"><li>Open <b>Classic Outlook</b>.</li><li>Scroll down to <b>Search Folders</b>.</li><li>Right-click <b>Search Folders</b> → <b>New Search Folder</b>.</li><li>Scroll to the bottom and select <b>Create a custom Search Folder</b>.</li><li>Click <b>Choose...</b></li><li>Name it <b>All Emails</b>.</li><li>Leave <b>Criteria</b> empty.</li><li>Click <b>Browse...</b></li><li>Select your mailbox at the top.</li><li>Check <b>Search subfolders</b>.</li><li>Click <b>OK</b> to save.</li></ol><p>Open the folder and read <b>Items: X,XXX</b> at the bottom-left of Outlook. Wait for the count to finish updating. Use the same search folder for your after measurement.</p></details>`;
 const storageGuide=`<details><summary>💾 Show me how to find total mailbox storage</summary><ol class="steps"><li>Open <b>Classic Outlook</b>.</li><li>Right-click your <b>mailbox name</b> at the top of the folder list (not Inbox).</li><li>Select <b>Data File Properties</b>.</li><li>Click <b>Folder Size</b>.</li><li>Find <b>Total size (including subfolders)</b> for the whole mailbox.</li><li>Enter the value in <b>KB</b>.</li></ol><p>Use the same mailbox and view before and after. No GB conversion needed.</p></details>`;
-function home(){app.innerHTML=`<div class="hero"><div class="eyebrow">WELCOME TO THE CLEAN-UP PARTY</div><h1>Less clutter.<br>More awesome. ✨</h1><p>One afternoon. One cleaner Outlook. Your team is counting on you.</p></div><div class="card panel"><h2>Join the challenge 🚀</h2><label>Your name</label><input id="name" placeholder="e.g. Anna" autocomplete="off"><label>Your team</label><select id="team"><option value="">Choose your team</option>${db.teams.map(t=>`<option>${esc(t)}</option>`).join('')}</select><div class="actions">${button("LET'S GO →",'join()')}</div></div><p class="center mini">Your results are shared with the workshop and saved online.</p>`}
-async function join(){if(busy)return;let name=document.getElementById('name').value.trim(),team=document.getElementById('team').value;if(name.toLowerCase()==='admin'){try{busy=true;await reload();screen='admin';render()}catch(e){showError(e)}finally{busy=false}return}if(!name||!team){alert('Please enter your name and select your team.');return}try{busy=true;let rows=await api('participants?select=id,name,team,before_items,before_kb,after_items,after_kb,rules,completed_at&team=eq.'+encodeURIComponent(team)+'&limit=1000');let p=rows.find(r=>r.name.toLowerCase()===name.toLowerCase());if(!p){try{let created=await api('participants',{method:'POST',headers:{'Prefer':'return=representation'},body:JSON.stringify({id:crypto.randomUUID(),name,team})});p=created[0]}catch(insertError){if(!String(insertError.message).includes('duplicate key')&&!String(insertError.message).includes('unique constraint'))throw insertError;let retry=await api('participants?select=id,name,team,before_items,before_kb,after_items,after_kb,rules,completed_at&team=eq.'+encodeURIComponent(team)+'&limit=1000');p=retry.find(r=>r.name.toLowerCase()===name.toLowerCase());if(!p)throw insertError}}await reload();p=db.participants.find(x=>x.id===String(p.id));setUser(p.id);screen=p.beforeItems===undefined?'before':complete(p)?'result':'ready';render()}catch(e){showError(e)}finally{busy=false}}
+function home(){app.innerHTML=`<div class="hero"><div class="eyebrow">WELCOME TO THE CLEAN-UP PARTY</div><h1>Less clutter.<br>More awesome. ✨</h1><p>One afternoon. One cleaner Outlook. Your team is counting on you.</p></div><div class="card panel"><h2>Join the challenge 🚀</h2><label>Your name</label><input id="name" placeholder="e.g. Anna" autocomplete="off"><label>Your team</label><select id="team"><option value="">Choose your team</option>${db.teams.map(t=>`<option>${esc(t)}</option>`).join('')}</select><div class="actions">${button("LET'S GO →",'join()')}</div></div>`}
+async function join(){if(busy)return;const name=document.getElementById('name').value.trim(),team=document.getElementById('team').value;if(name.toLowerCase()==='admin'){try{busy=true;await reload();screen='admin';render()}catch(e){showError(e)}finally{busy=false}return}if(!name||!team){alert('Please enter your name and select your team.');return}try{busy=true;let rows=await api('participants?select=id,name,team,before_items,before_kb,after_items,after_kb,rules,completed_at&team=eq.'+encodeURIComponent(team)+'&limit=1000');let p=rows.find(r=>r.name.toLowerCase()===name.toLowerCase());if(!p){try{let created=await api('participants',{method:'POST',headers:{'Prefer':'return=representation'},body:JSON.stringify({id:crypto.randomUUID(),name,team})});p=created[0]}catch(e){if(!/duplicate key|unique constraint/i.test(String(e.message)))throw e;rows=await api('participants?select=id,name,team,before_items,before_kb,after_items,after_kb,rules,completed_at&team=eq.'+encodeURIComponent(team)+'&limit=1000');p=rows.find(r=>r.name.toLowerCase()===name.toLowerCase());if(!p)throw e}}await reload();p=db.participants.find(x=>x.id===String(p.id));setUser(p.id);screen=p.beforeItems===undefined?'before':complete(p)?'result':'ready';render()}catch(e){showError(e)}finally{busy=false}}
 function before(){let p=get();app.innerHTML=`<div class="eyebrow">MISSION 0 · BEFORE THE CLEAN-UP</div><h1>Know your numbers 🔍</h1><p>Hi ${esc(p.name)}! Capture your starting point before any cleaning begins.</p><div class="card"><h2>📧 1. Count your mailbox items</h2><p>Create an <b>All Emails</b> Search Folder in Classic Outlook. Then read the item count at the bottom-left.</p>${searchGuide}<label>Total mailbox items</label><input id="items" type="number" min="0" step="1" placeholder="e.g. 3890" value="${p.beforeItems??''}"></div><div class="card"><h2>💾 2. Check your storage</h2><p>Find the total mailbox size, including subfolders, in KB.</p>${storageGuide}<label>Total mailbox size (KB)</label><input id="kb" type="number" min="0" step="1" placeholder="e.g. 1171735" value="${p.beforeKb??''}"></div><div class="actions">${button('SAVE MY STARTING POINT 🚀','saveBefore()','')}${button('← Back','goHome()','secondary')}</div>`}
 function valid(id){let e=document.getElementById(id);if(e.value.trim()===''||!Number.isSafeInteger(Number(e.value))||Number(e.value)<0){e.focus();alert('Please enter a valid whole number.');return null}return Number(e.value)}
-async function saveBefore(){if(busy)return;let items=valid('items');if(items===null)return;let kb=valid('kb');if(kb===null)return;let p=get();try{busy=true;await updateParticipant(p,{before_items:items,before_kb:kb});screen='ready';render()}catch(e){showError(e)}finally{busy=false}}
+async function saveBefore(){if(busy)return;let items=valid('items');if(items===null)return;let kb=valid('kb');if(kb===null)return;try{busy=true;await updateParticipant(get(),{before_items:items,before_kb:kb});screen='ready';render()}catch(e){showError(e)}finally{busy=false}}
 function ready(){let p=get();app.innerHTML=`<div class="hero"><div class="eyebrow">STARTING POINT SAVED ✓</div><h1>You're ready to clean! 🧹</h1><p>Follow the workshop presentation. Come back here when you're finished.</p></div><div class="grid"><div class="stat"><span>📧 Mailbox items</span><strong>${fmt(p.beforeItems)}</strong></div><div class="stat"><span>💾 Mailbox storage</span><strong>${size(p.beforeKb)}</strong></div></div><div class="card center"><h2>See you at the finish line! 🏁</h2><p>You can close this tab and return later using the same name and team.</p><div class="actions" style="justify-content:center">${button('I FINISHED CLEANING →','toAfter()')}${button('Edit starting point','toBefore()','secondary')}</div></div>`}
 function after(){let p=get();app.innerHTML=`<div class="eyebrow">THE FINISH LINE · AFTER THE CLEAN-UP</div><h1>The big reveal 🏁</h1><p>Welcome back, ${esc(p.name)}! Enter your final numbers to unlock your clean-up identity.</p><div class="card"><h2>📧 1. Count again</h2><p>Open the same <b>All Emails</b> Search Folder.</p>${searchGuide}<label>Mailbox items after</label><input id="items" type="number" min="0" step="1" placeholder="e.g. 2150"></div><div class="card"><h2>💾 2. Check storage again</h2><p>Open the same Folder Size view and enter the new total in KB.</p>${storageGuide}<label>Mailbox size after (KB)</label><input id="kb" type="number" min="0" step="1" placeholder="e.g. 800000"></div><div class="card"><h2>⚡ 3. Your lasting improvements</h2><p>How many <b>new, working, permanent</b> Outlook rules did you create? Do not count temporary one-time 2025 filing rules.</p><label>New permanent Outlook rules</label><input id="rules" type="number" min="0" step="1" placeholder="e.g. 3"></div><div class="actions">${button('FINISH & SEE MY RESULTS 🏆','saveAfter()')}${button('← Back','toReady()','secondary')}</div>`}
-async function saveAfter(){if(busy)return;let items=valid('items');if(items===null)return;let kb=valid('kb');if(kb===null)return;let rules=valid('rules');if(rules===null)return;let p=get();try{busy=true;await updateParticipant(p,{after_items:items,after_kb:kb,rules,completed_at:new Date().toISOString()});screen='result';render()}catch(e){showError(e)}finally{busy=false}}
+let pendingResultCelebration=false;
+async function saveAfter(){if(busy)return;let items=valid('items');if(items===null)return;let kb=valid('kb');if(kb===null)return;let rules=valid('rules');if(rules===null)return;try{busy=true;await updateParticipant(get(),{after_items:items,after_kb:kb,rules,completed_at:new Date().toISOString()});pendingResultCelebration=true;screen='reveal';render()}catch(e){showError(e)}finally{busy=false}}
+function reveal(){let p=get();if(!p){screen='home';render();return}app.innerHTML=`<section class="reveal-screen" aria-live="polite"><div class="eyebrow">YOUR CLEAN-UP IS COMPLETE</div><div class="reveal-symbol">✨</div><h1 id="reveal-heading">Calculating your clean-up impact...</h1><p id="reveal-detail">Your results are in. Something special is coming!</p><div class="reveal-progress"><div></div></div><div class="actions" style="justify-content:center">${button('REVEAL MY CLEAN-UP IDENTITY 🏆','finishReveal()')}</div></section>`;if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){setTimeout(()=>{if(screen==='reveal'){let h=document.getElementById('reveal-heading'),d=document.getElementById('reveal-detail');if(h)h.textContent='Your clean-up identity has been discovered!';if(d)d.textContent='Ready to meet your new title? 🎉'}},1400)}}
+function finishReveal(){screen='result';render()}
+function animateResultNumbers(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;app.querySelectorAll('[data-count]').forEach(el=>{let target=Number(el.dataset.count),suffix=el.dataset.suffix||'',start=performance.now(),duration=1100;if(!Number.isFinite(target))return;function tick(now){if(!el.isConnected)return;let t=Math.min(1,(now-start)/duration),e=1-Math.pow(1-t,3);el.textContent=fmt(target*e)+suffix;if(t<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)})}
 function identity(p){let d=diff(p),ir=p.beforeItems>0?d.items/p.beforeItems:0,kr=p.beforeKb>0?d.kb/p.beforeKb:0;if(d.rules>=4)return ['🧙','THE AUTOMATION WIZARD','Your future self just sent a thank-you note.'];if(d.kb>=1048576)return ['🐉','THE STORAGE DRAGON SLAYER','You came. You saw. You freed some space.'];if(d.items>=1500)return ['🥷','THE INBOX NINJA','Silent. Swift. Seriously organized.'];if(ir>=.4)return ['🚀','THE INBOX ROCKET','Houston, we have less clutter!'];if(d.rules>=2)return ['⚡','THE RULE MACHINE','Less repetitive work. More room to breathe.'];if(d.kb>=200000)return ['🦸','THE MAILBOX SUPERHERO','Saving inboxes, one click at a time.'];if(d.items>=600)return ['🦖','THE CLUTTER DESTROYER','Your mailbox never saw it coming.'];if(d.items>0&&d.kb>0&&d.rules>0)return ['🕵️','THE DIGITAL DETECTIVE','No clutter escapes your attention.'];if(d.items>0)return ['🧹','THE CLUTTER BUSTER','Making digital mess disappear since today.'];if(d.kb>0)return ['🐼','THE ZEN MASTER','Less chaos. More calm.'];if(d.rules>0)return ['👑','THE INBOX ROYALTY','All hail the ruler of the smart inbox!'];return ['🌱','THE DIGITAL FRESH STARTER','One small step for your inbox. One giant leap towards less clutter!']}
 function teamMembers(team){return completed().filter(p=>p.team===team)}function teamData(team){let m=teamMembers(team);return {team,m,count:m.length,items:m.reduce((a,p)=>a+diff(p).items,0),kb:m.reduce((a,p)=>a+diff(p).kb,0),rules:m.reduce((a,p)=>a+n(p.rules),0)}}function teamTitle(t){if(!t.count)return ['🌱','THE DIGITAL BLOOMERS','Every great clean-up begins with a first step.'];if(t.rules/t.count>=3)return ['🧙','THE AUTOMATION ALLIANCE',"The clean-up ends today. Your automations don't!"];if(t.kb/t.count>500000)return ['🐉','THE STORAGE SLAYERS',"You've made some serious room for improvement. Literally!"];if(t.items/t.count>900)return ['🥷','THE MAILBOX NINJAS','Thousands of emails entered. Not all of them survived.'];if(t.items/t.count>400)return ['🦸','THE CLUTTER AVENGERS','Small team. Big clean-up energy.'];if(t.rules>0)return ['⚡','THE CLEAN-UP CREW','Working smarter, not harder!'];return ['🌱','THE DIGITAL BLOOMERS','One small step for your inbox. One giant leap towards less clutter!']}
 function metricCards(d){return `<div class="grid"><div class="stat"><span>📧 Fewer mailbox items</span><strong>${fmt(d.items)}</strong></div><div class="stat"><span>💾 Storage freed</span><strong>${size(d.kb)}</strong></div><div class="stat"><span>⚡ Permanent rules</span><strong>${fmt(d.rules)}</strong></div>${d.count!==undefined?`<div class="stat"><span>👥 Completed participants</span><strong>${fmt(d.count)}</strong></div>`:''}</div>`}
-function result(){let p=get(),d=diff(p),[emoji,title,quote]=identity(p),t=teamData(p.team),[te,tt,tq]=teamTitle(t);let sorted=[...t.m].sort((a,b)=>diff(b).items-diff(a).items);app.innerHTML=`<div class="hero"><div class="eyebrow">YOUR CLEAN-UP IDENTITY HAS BEEN REVEALED</div><h1>🎉 Amazing work, ${esc(p.name)}!</h1><p>YOU ARE OFFICIALLY...</p><div class="bigtitle">${emoji} ${title}!</div><p class="quote">“${quote}”</p></div><div class="card"><h2>🏆 Your achievements</h2>${metricCards(d)}<p class="muted">Mailbox items reduced: ${pct(p.beforeItems,p.afterItems)} · Storage reduced: ${pct(p.beforeKb,p.afterKb)}</p></div><div class="card center"><div class="eyebrow">YOUR TEAM IDENTITY</div><h2>🎉 Team ${esc(p.team)}!</h2><div class="bigtitle" style="font-size:36px">${te} ${tt}</div><p class="quote">“${tq}”</p></div><div class="card"><h2>👥 Your team's achievements</h2>${metricCards(t)}<div class="divider"></div><h2>🥇 Team leaderboard</h2><div class="scroll"><table><thead><tr><th>Rank</th><th>Participant</th><th>Items reduced</th><th>Storage freed</th><th>Rules</th></tr></thead><tbody>${sorted.map((m,i)=>`<tr><td>${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</td><td>${esc(m.name)} <span class="mini">${identity(m)[0]} ${identity(m)[1]}</span></td><td>${fmt(diff(m).items)}</td><td>${size(diff(m).kb)}</td><td>${fmt(m.rules)}</td></tr>`).join('')}</tbody></table></div></div><div class="actions">${button('Edit final values','editAfter()','secondary')}${button('Back to home','goHome()','secondary')}</div><p class="muted">Item counts represent net changes in Search Folder results, not an exact count of deleted emails.</p>`}
-async function admin(){try{await reload()}catch(e){showError(e);return}let m=completed(),all={count:m.length,items:m.reduce((a,p)=>a+diff(p).items,0),kb:m.reduce((a,p)=>a+diff(p).kb,0),rules:m.reduce((a,p)=>a+n(p.rules),0)},teams=db.teams.map(teamData);let sort=(key)=>[...m].sort((a,b)=>key(b)-key(a))[0];let topItems=sort(p=>diff(p).items),topStorage=sort(p=>diff(p).kb),topPct=sort(p=>p.beforeItems>0?diff(p).items/p.beforeItems:-Infinity),topRules=sort(p=>p.rules);let teamWinner=[...teams].filter(t=>t.count).sort((a,b)=>(b.items/b.count)-(a.items/a.count))[0];app.innerHTML=`<div class="sectionhead"><div><div class="eyebrow">ORGANIZER CONTROL ROOM 👑</div><h1>Collective Impact</h1><p>What we achieved together in one afternoon.</p></div><div class="actions">${button('🎬 Present results','present()')}${button('⬇ Export CSV','exportCsv()','secondary')}${button('↻ Refresh','toAdmin()','secondary')}${button('🗑 Reset all data','resetAll()','danger')}</div></div>${metricCards(all)}<div class="grid"><div class="stat"><span>🏢 Teams with results</span><strong>${teams.filter(t=>t.count).length}</strong></div><div class="stat"><span>📝 Started / finished</span><strong>${db.participants.length} / ${m.length}</strong></div></div><div class="card"><div class="sectionhead"><h2>Team performance</h2></div><p class="mini">Compare teams using averages per completed participant, not only raw totals.</p><div class="scroll"><table><thead><tr><th>Team</th><th>Finished</th><th>Items reduced</th><th>Storage</th><th>Rules</th><th>Items/person</th></tr></thead><tbody>${teams.map(t=>`<tr><td>${esc(t.team)}</td><td>${t.count}</td><td>${fmt(t.items)}</td><td>${size(t.kb)}</td><td>${t.rules}</td><td>${t.count?fmt(t.items/t.count):'—'}</td></tr>`).join('')}</tbody></table></div></div><div class="card"><h2>🏆 Today's champions</h2><p class="mini">Preview: rankings use specific metrics. Overall Clean-Up Champion scoring and qualitative Automation Hero selection are not finalized.</p><div class="grid"><div class="stat"><span>📧 Inbox Ninja</span><strong style="font-size:20px">${esc(topItems?.name||'Pending')}</strong></div><div class="stat"><span>💾 Storage Slayer</span><strong style="font-size:20px">${esc(topStorage?.name||'Pending')}</strong></div><div class="stat"><span>✨ Biggest Glow-Up</span><strong style="font-size:20px">${esc(topPct?.name||'Pending')}</strong></div><div class="stat"><span>⚡ Most Rules Created</span><strong style="font-size:20px">${esc(topRules?.name||'Pending')}</strong></div><div class="stat"><span>👥 Team: items/person</span><strong style="font-size:20px">${esc(teamWinner?.team||'Pending')}</strong></div></div></div><div class="card"><h2>All participants</h2><div class="scroll"><table><thead><tr><th>Name</th><th>Team</th><th>Status</th><th>Items reduced</th><th>Storage</th><th>Rules</th></tr></thead><tbody>${db.participants.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.team)}</td><td>${complete(p)?'✓ Finished':'○ Before only'}</td><td>${complete(p)?fmt(diff(p).items):'—'}</td><td>${complete(p)?size(diff(p).kb):'—'}</td><td>${complete(p)?p.rules:'—'}</td></tr>`).join('')}</tbody></table></div></div><div class="actions">${button('← Home','goHome()','secondary')}</div>`}
-function present(){screen='present';render()}async function presentation(){try{await reload()}catch(e){showError(e);return}let m=completed(),t=db.teams.map(teamData),all={count:m.length,items:m.reduce((a,p)=>a+diff(p).items,0),kb:m.reduce((a,p)=>a+diff(p).kb,0),rules:m.reduce((a,p)=>a+p.rules,0)};app.innerHTML=`<div class="hero"><div class="eyebrow">OPP DATA CLEANING KAIZEN</div><h1>Look what we achieved together! 🎉</h1><p>Three hours. Measurable impact. Lasting improvements.</p></div>${metricCards(all)}<div class="card"><h2>🏆 Our teams</h2><div class="grid">${t.filter(x=>x.count).map(x=>`<div class="stat"><span>${esc(x.team)} · ${x.count} participants</span><strong style="font-size:20px">${teamTitle(x)[0]} ${teamTitle(x)[1]}</strong><p>${fmt(x.items)} fewer items · ${size(x.kb)} freed · ${x.rules} rules</p></div>`).join('')||'<p>Results will appear here when participants finish.</p>'}</div></div><div class="actions">${button('← Admin Dashboard','toAdmin()','secondary')}${button('⛶ Fullscreen','fullScreen()','secondary')}</div><p class="muted">Net item changes, not verified deletion counts. Results include completed participants only.</p>`}
+function celebrateResult(){
+ const hero=app.querySelector('.result-identity');
+ if(!hero)return;
+ hero.classList.add('celebrate');
+ const colors=['#77e2c5','#a7a0ff','#83b9ff','#ffd58a','#f7a7c8'];
+ for(let i=0;i<45;i++){
+  const piece=document.createElement('span');piece.className='confetti-piece';
+  piece.style.left=((i*37+13)%100)+'%';
+  piece.style.background=colors[i%colors.length];
+  piece.style.setProperty('--delay',((i*7)%23/20)+'s');
+  piece.style.setProperty('--duration',(2.2+(i%7)*.23)+'s');
+  piece.style.setProperty('--drift',(((i*19)%120)-60)+'px');
+  piece.style.setProperty('--spin',(270+(i*71)%660)+'deg');
+  hero.appendChild(piece);
+ }
+ setTimeout(()=>hero.querySelectorAll('.confetti-piece').forEach(el=>el.remove()),5000);
+}
+// Numeric fields can be changed by typing, not by scroll-wheel increments.
+document.addEventListener('wheel',e=>{
+ if(e.target instanceof HTMLInputElement && e.target.type==='number' && document.activeElement===e.target){e.preventDefault()}
+},{passive:false});
+function result(){let p=get(),d=diff(p),[emoji,title,quote]=identity(p),t=teamData(p.team),[te,tt,tq]=teamTitle(t);let sorted=[...t.m].sort((a,b)=>diff(b).items-diff(a).items);app.innerHTML=`<div class="result-view"><div class="hero result-identity"><div class="eyebrow">YOUR CLEAN-UP IDENTITY HAS BEEN REVEALED</div><h1>🎉 Amazing work, ${esc(p.name)}!</h1><p>YOU ARE OFFICIALLY...</p><div class="bigtitle">${emoji} ${title}!</div><p class="quote">“${quote}”</p></div><div class="card result-personal"><h2>🏆 Your achievements</h2>${metricCards(d).replace(`<strong>${fmt(d.items)}</strong>`,`<strong class="count-up" data-count="${d.items}">${fmt(d.items)}</strong>`).replace(`<strong>${fmt(d.rules)}</strong>`,`<strong class="count-up" data-count="${d.rules}">${fmt(d.rules)}</strong>`)}<p class="muted">Mailbox items reduced: ${pct(p.beforeItems,p.afterItems)} · Storage reduced: ${pct(p.beforeKb,p.afterKb)}</p></div><div class="card center result-team-identity"><div class="eyebrow">YOUR TEAM IDENTITY</div><h2>🎉 Team ${esc(p.team)}!</h2><div class="bigtitle" style="font-size:36px">${te} ${tt}</div><p class="quote">“${tq}”</p></div><div class="card result-team-stats"><h2>👥 Your team's achievements</h2><div class="team-impact-story">Together, you've cleared ${fmt(t.items)} mailbox items, freed ${size(t.kb)} and created ${fmt(t.rules)} new automations! ✨</div>${metricCards(t)}<div class="divider"></div><h2>🥇 Team leaderboard</h2><div class="podium">${sorted.slice(0,3).map((m,i)=>`<div class="podium-person"><div class="medal">${["🥇","🥈","🥉"][i]}</div><b>${esc(m.name)}</b><small>${identity(m)[0]} ${identity(m)[1]}</small><div class="mini">${fmt(diff(m).items)} items reduced</div></div>`).join('')}</div><div class="scroll"><table><thead><tr><th>Rank</th><th>Participant</th><th>Items reduced</th><th>Storage freed</th><th>Rules</th></tr></thead><tbody>${sorted.map((m,i)=>`<tr><td>${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</td><td>${esc(m.name)} <span class="mini">${identity(m)[0]} ${identity(m)[1]}</span></td><td>${fmt(diff(m).items)}</td><td>${size(diff(m).kb)}</td><td>${fmt(m.rules)}</td></tr>`).join('')}</tbody></table></div></div><div class="actions result-actions">${button('Edit final values','editAfter()','secondary')}${button('Back to home','goHome()','secondary')}</div><p class="muted">Item counts represent net changes in Search Folder results, not an exact count of deleted emails.</p></div>`;if(pendingResultCelebration){pendingResultCelebration=false;celebrateResult();animateResultNumbers()}}
+function admin(){let m=completed(),all={count:m.length,items:m.reduce((a,p)=>a+diff(p).items,0),kb:m.reduce((a,p)=>a+diff(p).kb,0),rules:m.reduce((a,p)=>a+n(p.rules),0)},teams=db.teams.map(teamData);let sort=(key)=>[...m].sort((a,b)=>key(b)-key(a))[0];let topItems=sort(p=>diff(p).items),topStorage=sort(p=>diff(p).kb),topPct=sort(p=>p.beforeItems>0?diff(p).items/p.beforeItems:-Infinity),topRules=sort(p=>p.rules);let teamWinner=[...teams].filter(t=>t.count).sort((a,b)=>(b.items/b.count)-(a.items/a.count))[0];app.innerHTML=`<div class="admin-view"><div class="sectionhead"><div><div class="eyebrow">ORGANIZER CONTROL ROOM 👑</div><h1>Collective Impact</h1><p>What we achieved together in one afternoon.</p></div><div class="actions">${button('🎬 Present results','present()')}${button('⬇ Export Management Report (.xlsx)','exportManagementReport()','secondary')}${button('↻ Refresh','render()','secondary')}</div></div>${metricCards(all)}<div class="grid"><div class="stat"><span>🏢 Teams with results</span><strong>${teams.filter(t=>t.count).length}</strong></div><div class="stat"><span>📝 Started / finished</span><strong>${db.participants.length} / ${m.length}</strong></div></div><div class="card"><div class="sectionhead"><h2>Team performance</h2>${button('+ Add team','addTeam()','secondary')}</div><p class="mini">Compare teams using averages per completed participant, not only raw totals.</p><div class="scroll"><table><thead><tr><th>Team</th><th>Finished</th><th>Items reduced</th><th>Storage</th><th>Rules</th><th>Items/person</th></tr></thead><tbody>${teams.map(t=>`<tr><td>${esc(t.team)}</td><td>${t.count}</td><td>${fmt(t.items)}</td><td>${size(t.kb)}</td><td>${t.rules}</td><td>${t.count?fmt(t.items/t.count):'—'}</td></tr>`).join('')}</tbody></table></div></div><div class="card"><h2>🏆 Today's champions</h2><p class="mini">Preview: rankings use specific metrics. Overall Clean-Up Champion scoring and qualitative Automation Hero selection are not finalized.</p><div class="grid"><div class="stat"><span>📧 Inbox Ninja</span><strong style="font-size:20px">${esc(topItems?.name||'Pending')}</strong></div><div class="stat"><span>💾 Storage Slayer</span><strong style="font-size:20px">${esc(topStorage?.name||'Pending')}</strong></div><div class="stat"><span>✨ Biggest Glow-Up</span><strong style="font-size:20px">${esc(topPct?.name||'Pending')}</strong></div><div class="stat"><span>⚡ Most Rules Created</span><strong style="font-size:20px">${esc(topRules?.name||'Pending')}</strong></div><div class="stat"><span>👥 Team: items/person</span><strong style="font-size:20px">${esc(teamWinner?.team||'Pending')}</strong></div></div></div><section class="card participant-register"><div class="participant-heading"><div><div class="eyebrow">PARTICIPANT OVERVIEW</div><h2>All participants</h2><p class="mini">A clear view of everyone’s progress and clean-up results.</p></div><div class="register-count">${m.length} of ${db.participants.length} finished</div></div><div class="scroll"><table><thead><tr><th>Participant</th><th>Team</th><th>Progress</th><th>Items reduced</th><th>Storage freed</th><th>New rules</th></tr></thead><tbody>${db.participants.length?db.participants.map(p=>`<tr><td class="participant-name">${esc(p.name)}</td><td><span class="team-chip">${esc(p.team)}</span></td><td><span class="status-chip ${complete(p)?'done':'waiting'}">${complete(p)?'✓ Finished':'◷ Before only'}</span></td><td class="numeric">${complete(p)?fmt(diff(p).items):'—'}</td><td class="numeric">${complete(p)?size(diff(p).kb):'—'}</td><td class="numeric">${complete(p)?p.rules:'—'}</td></tr>`).join(''):'<tr><td colspan="6" class="empty-register">No participants yet. Results will appear here as people join.</td></tr>'}</tbody></table></div></section><div class="actions">${button('← Home','goHome()','secondary')}</div></div>`}
+let presentationCounterFrame=null,presentationCounterRunning=false;
+function cancelPresentationCounter(){if(presentationCounterFrame!==null)cancelAnimationFrame(presentationCounterFrame);presentationCounterFrame=null;presentationCounterRunning=false}
+async function present(){cancelPresentationCounter();try{await reload();screen='present';presentationTab='total';presentationRevealStep=0;render()}catch(e){showError(e)}}
+function setPresentationTab(tab){cancelPresentationCounter();presentationTab=tab;presentationRevealStep=0;presentation()}
+function nextPresentationReveal(){if(presentationCounterRunning||presentationRevealStep>=3)return;presentationRevealStep++;presentation();startPresentationCounter(presentationRevealStep)}
+function resetPresentationReveal(){cancelPresentationCounter();presentationRevealStep=0;presentation()}
+function startPresentationCounter(step){
+ const card=document.querySelectorAll('.presentation-impact .impact-story')[step-1];
+ const number=card?.querySelector('strong');
+ if(!number)return;
+ const target=Number(number.dataset.target);
+ const kind=number.dataset.kind;
+ if(!Number.isFinite(target))return;
+ const duration=5000;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const format=value=>kind==='storage'?size(value):fmt(Math.round(value));
+ number.textContent=format(0);
+ presentationCounterRunning=true;
+ const buttonEl=document.querySelector('.presentation-reveal-controls button');
+ if(buttonEl){buttonEl.disabled=true;buttonEl.setAttribute('aria-label','Counting result, please wait')}
+ const start=performance.now();
+ function tick(now){
+   if(screen!=='present'||presentationTab!=='total'){cancelPresentationCounter();return}
+   const fraction=reduced?1:Math.min((now-start)/duration,1);
+   const eased=1-Math.pow(1-fraction,2.4);
+   number.textContent=format(target*eased);
+   if(fraction<1){presentationCounterFrame=requestAnimationFrame(tick)}
+   else{number.textContent=format(target);presentationCounterFrame=null;presentationCounterRunning=false;
+     const next=document.querySelector('.presentation-reveal-controls button');if(next)next.disabled=false}
+ }
+ presentationCounterFrame=requestAnimationFrame(tick);
+}
+function presentation(){
+let m=completed(),t=db.teams.map(teamData),all={count:m.length,items:m.reduce((a,p)=>a+diff(p).items,0),kb:m.reduce((a,p)=>a+diff(p).kb,0),rules:m.reduce((a,p)=>a+n(p.rules),0)};
+let tabs=`<div class="presentation-tabs">${button('🌍 Total Impact',"setPresentationTab('total')",presentationTab==='total'?'':'secondary')}${button('⚖️ Per Participant',"setPresentationTab('perPerson')",presentationTab==='perPerson'?'':'secondary')}</div>`;
+let active=t.filter(x=>x.count);
+let scrollSeconds=Math.max(0,all.items)*2,scrollHours=Math.floor(scrollSeconds/3600),scrollMinutes=Math.floor((scrollSeconds%3600)/60);
+let scrollText=scrollHours?`${fmt(scrollHours)} hour${scrollHours===1?'':'s'}${scrollMinutes?` and ${scrollMinutes} minute${scrollMinutes===1?'':'s'}`:''} of scrolling!`:`${scrollMinutes?`${scrollMinutes} minute${scrollMinutes===1?'':'s'}`:`${scrollSeconds} seconds`} of scrolling!`;
+let content=presentationTab==='total'?`<section class="presentation-impact"><div class="section-label">THE BIG PICTURE</div><div class="impact-attendance">👥 ${fmt(all.count)} participants <span>·</span> 🏢 ${new Set(db.participants.map(p=>p.team).filter(Boolean)).size} teams</div><h2>🌍 Our collective impact</h2><div class="presentation-reveal-controls">${presentationRevealStep<3?button(presentationRevealStep===0?'🎬 Reveal first result':'✨ Reveal next result','nextPresentationReveal()'):button('↺ Replay reveal','resetPresentationReveal()','secondary')}<span class="mini">${presentationRevealStep} / 3 results revealed</span></div><div class="impact-story-grid"><article class="impact-story ${presentationRevealStep<1?'is-hidden':''}"><div class="impact-icon">📧</div><strong data-target="${all.items}" data-kind="items">${presentationRevealStep===1?"0":fmt(all.items)}</strong><h3>Fewer mailbox items</h3><div class="impact-perspective">${scrollText}</div><p class="impact-note">Illustration: 2 seconds per item.</p><p class="impact-quote">Less clutter. Less noise. More focus.</p></article><article class="impact-story ${presentationRevealStep<2?'is-hidden':''}"><div class="impact-icon">💾</div><strong data-target="${all.kb}" data-kind="storage">${presentationRevealStep===2?size(0):size(all.kb)}</strong><h3>Storage freed</h3><p class="impact-quote">Less data to store. A smaller digital footprint.</p></article><article class="impact-story ${presentationRevealStep<3?'is-hidden':''}"><div class="impact-icon">⚡</div><strong data-target="${all.rules}" data-kind="rules">${presentationRevealStep===3?"0":fmt(all.rules)}</strong><h3>New automations</h3><p class="impact-quote">Improvements that continue working long after today.</p></article></div><div class="impact-finale">And this is just the beginning. 🚀</div></section><section class="presentation-teams"><div class="section-label">TEAM ACHIEVEMENTS</div><h2>🏆 What each team achieved</h2><div class="presentation-team-grid">${active.map(x=>`<article class="presentation-team"><div class="team-name">${esc(x.team)} <span class="mini">· ${x.count} participants</span></div><div class="team-identity">${teamTitle(x)[0]} ${teamTitle(x)[1]}</div><div class="team-numbers"><div><span>📧 Items reduced</span><b>${fmt(x.items)}</b></div><div><span>💾 Storage freed</span><b>${size(x.kb)}</b></div><div><span>⚡ New rules</span><b>${fmt(x.rules)}</b></div></div></article>`).join('')||'<p>Results will appear here when participants finish.</p>'}</div></section>`:`<section class="presentation-efficiency"><div class="section-label">FAIR TEAM COMPARISON</div><h2>⚖️ Team Efficiency – Per Participant</h2><div class="scroll"><table><thead><tr><th>Team</th><th>Completed</th><th>📧 Items / person</th><th>💾 Storage / person</th><th>⚡ Rules / person</th></tr></thead><tbody>${active.sort((a,b)=>b.items/b.count-a.items/a.count).map((x,i)=>`<tr><td class="${i===0?'rank-first':''}">${i===0?'🥇 ':''}${esc(x.team)}</td><td>${x.count}</td><td><strong>${fmt(x.items/x.count)}</strong></td><td>${size(x.kb/x.count)}</td><td>${(x.rules/x.count).toFixed(2)}</td></tr>`).join('')||'<tr><td colspan="5">No completed results yet.</td></tr>'}</tbody></table></div></section>`;
+app.innerHTML=`<div class="presentation-view"><div class="hero"><div class="eyebrow">OPP DATA CLEANING KAIZEN</div><h1>Look what we achieved together! 🎉</h1><p>Three hours. Measurable impact. Lasting improvements.</p></div>${tabs}${content}<div class="actions">${button('← Admin Dashboard','toAdmin()','secondary')}${button('⛶ Fullscreen','fullScreen()','secondary')}</div></div>`;
+}
 function exportCsv(){let rows=[['Name','Team','Before Items','After Items','Items Reduced','Before Storage KB','After Storage KB','Storage Freed KB','Permanent Rules','Status'],...db.participants.map(p=>[p.name,p.team,p.beforeItems??'',p.afterItems??'',complete(p)?diff(p).items:'',p.beforeKb??'',p.afterKb??'',complete(p)?diff(p).kb:'',p.rules??'',complete(p)?'Finished':'Before only'])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='outlook-cleanup-results.csv';a.click();URL.revokeObjectURL(a.href)}
 
-function goHome(){screen='home';render()}function toBefore(){screen='before';render()}function toAfter(){screen='after';render()}function toReady(){screen='ready';render()}function editAfter(){screen='after';render()}function toAdmin(){screen='admin';render()}function fullScreen(){document.documentElement.requestFullscreen?.()}async function render(){try{if(screen==='admin'||screen==='present'){({admin,present:presentation}[screen])();}else ({home,before,ready,after,result}[screen]||home)();window.scrollTo(0,0)}catch(e){showError(e)}}render();
+// Standalone Excel Open XML export: no external libraries or network dependency.
+function exportManagementReport(){
+ const people=db.participants, done=completed(), teams=db.teams.map(teamData);
+ const sum=(arr,fn)=>arr.reduce((v,p)=>v+fn(p),0), beforeItems=sum(done,p=>n(p.beforeItems)),afterItems=sum(done,p=>n(p.afterItems));
+ const beforeKb=sum(done,p=>n(p.beforeKb)),afterKb=sum(done,p=>n(p.afterKb));
+ const items=beforeItems-afterItems,kb=beforeKb-afterKb,rules=sum(done,p=>n(p.rules));
+ const pct=(a,b)=>b?a/b:0, mbv=v=>v/1024,gbv=v=>v/1048576;
+ const sheets=[];
+ const add=(name,rows,widths)=>sheets.push({name,rows,widths});
+ const title=(v)=>[{v,style:1}];
+ const section=(v)=>[{v,style:2}];
+ const head=(arr)=>arr.map(v=>({v,style:3}));
+ const metric=(label,before,after,change,rate,fmtType)=>[{v:label,style:4},{v:before,style:fmtType},{v:after,style:fmtType},{v:change,style:fmtType},{v:rate,style:7}];
+ const num=(v,style=5)=>({v,style});
+ const participants=done.length, started=people.length;
+ const reportDate=new Date().toISOString().slice(0,10);
+ add('Executive Summary',[
+ title('OPP DATA CLEANING KAIZEN | MANAGEMENT IMPACT REPORT'),
+ [{v:'Workshop impact • Before & after • Sustainable improvements',style:8}],
+ [{v:'Report generated',style:4},{v:reportDate,style:5}],
+ [],section('WORKSHOP AT A GLANCE'),
+ [{v:'Participants completed',style:4},num(participants),{v:'Participants registered',style:4},num(started)],
+ [{v:'Teams participating',style:4},num(new Set(people.map(p=>p.team).filter(Boolean)).size),{v:'Workshop duration (hours)',style:4},num(3)],
+ [],section('BEFORE & AFTER | COLLECTIVE RESULTS'),
+ head(['Impact measure','Before','After','Improvement','Improvement %']),
+ metric('Emails deleted / mailbox items',beforeItems,afterItems,items,pct(items,beforeItems),5),
+ metric('Mailbox storage (GB)',gbv(beforeKb),gbv(afterKb),gbv(kb),pct(kb,beforeKb),6),
+ [],section('SUSTAINABLE IMPROVEMENTS'),
+ [{v:'New permanent Outlook automations',style:4},num(rules)],
+ [{v:'Participants with at least one automation',style:4},num(done.filter(p=>n(p.rules)>0).length)],
+ [{v:'Automation adoption rate',style:4},{v:pct(done.filter(p=>n(p.rules)>0).length,participants),style:7}],
+ [],section('MANAGEMENT TAKEAWAYS'),
+ [{v:`${items.toLocaleString('en-US')} fewer mailbox items after the workshop.`,style:8}],
+ [{v:`${gbv(kb).toFixed(2)} GB of mailbox storage reclaimed.`,style:8}],
+ [{v:`${rules} new permanent rules designed to keep improving daily work.`,style:8}],
+ [],section('REPORT SCOPE'),
+ [{v:'Before/after totals include only participants with completed submissions. All registered participants remain in Raw Data.',style:8}],
+ [{v:'Emails deleted is calculated as before items minus after items from the configured Outlook Search Folder.',style:8}],
+ [{v:'Storage values use Outlook KB, converted to GB by dividing by 1,048,576.',style:8}]
+ ],[49,23,23,23,22]);
+ add('Before & After',[
+ title('BEFORE & AFTER | VISUAL IMPACT'),
+ [{v:'Collective baseline versus end-of-workshop results',style:8}],[],
+ section('EMAILS | MAILBOX ITEMS'),
+ head(['Measurement','Before','After','Reduction','Reduction %']),
+ metric('Mailbox items',beforeItems,afterItems,items,pct(items,beforeItems),5),
+ [],[{v:'BEFORE',style:4},{v:beforeItems,style:5}],[{v:'AFTER',style:4},{v:afterItems,style:5}],
+ [],section('STORAGE | GB'),
+ head(['Measurement','Before','After','Reduction','Reduction %']),
+ metric('Mailbox storage (GB)',gbv(beforeKb),gbv(afterKb),gbv(kb),pct(kb,beforeKb),6),
+ [],[{v:'BEFORE',style:4},{v:gbv(beforeKb),style:6}],[{v:'AFTER',style:4},{v:gbv(afterKb),style:6}],
+ [],section('KEY INSIGHTS'),
+ [{v:'Average items deleted per completed participant',style:4},{v:pct(items,participants),style:5}],
+ [{v:'Average storage freed per completed participant (MB)',style:4},{v:pct(mbv(kb),participants),style:6}],
+ [{v:'Average permanent automations per completed participant',style:4},{v:pct(rules,participants),style:6}]
+ ],[45,22,22,22,22]);
+ const teamRows=teams.map(t=>{
+  const d=t.m,bi=sum(d,p=>n(p.beforeItems)),ai=sum(d,p=>n(p.afterItems)),bk=sum(d,p=>n(p.beforeKb)),ak=sum(d,p=>n(p.afterKb));
+  return [{v:t.team,style:4},num(t.count),num(bi),num(ai),num(bi-ai),{v:pct(bi-ai,bi),style:7},{v:gbv(bk),style:6},{v:gbv(ak),style:6},{v:gbv(bk-ak),style:6},{v:pct(bk-ak,bk),style:7},num(t.rules),{v:pct(bi-ai,t.count),style:6},{v:pct(mbv(bk-ak),t.count),style:6},{v:pct(t.rules,t.count),style:6}];
+ });
+ add('Team Impact',[
+ title('TEAM IMPACT | CONTRIBUTION TO THE KAIZEN'),
+ [{v:'All six teams • Collective totals and normalized results per completed participant',style:8}],[],
+ head(['Team','Finished','Items before','Items after','Emails deleted','Reduction %','Storage before GB','Storage after GB','Storage freed GB','Storage reduction %','New rules','Items / person','MB freed / person','Rules / person']),
+ ...teamRows,
+ [],section('HOW TO READ THE TEAM COMPARISON'),
+ [{v:'Total impact highlights each team’s contribution; per-person metrics account for different team sizes.',style:8}],
+ [{v:'Only completed participants are included in each team’s before/after calculations.',style:8}]
+ ],[19,14,19,19,20,19,22,22,22,24,17,20,24,20]);
+ const freq=[0,1,2,3,4];
+ add('Automation Insights',[
+ title('SUSTAINABLE IMPROVEMENTS | AUTOMATION INSIGHTS'),
+ [{v:'Permanent Outlook rules created during the workshop',style:8}],[],
+ section('AUTOMATION ADOPTION'),
+ [{v:'Total permanent rules created',style:4},num(rules)],
+ [{v:'Participants with one or more rules',style:4},num(done.filter(p=>n(p.rules)>0).length)],
+ [{v:'Participants completing the workshop',style:4},num(participants)],
+ [{v:'Automation adoption rate',style:4},{v:pct(done.filter(p=>n(p.rules)>0).length,participants),style:7}],
+ [{v:'Average rules per participant',style:4},{v:pct(rules,participants),style:6}],
+ [],section('RULES CREATED | PARTICIPANT DISTRIBUTION'),
+ head(['New rules','Participants']),
+ ...freq.map(x=>[{v:x===4?'4 or more':String(x),style:4},num(done.filter(p=>x===4?n(p.rules)>=4:n(p.rules)===x).length)]),
+ [],section('AUTOMATIONS BY TEAM'),
+ head(['Team','Permanent rules','Completed participants','Rules / participant','Participants with rules','Adoption %']),
+ ...teams.map(t=>[{v:t.team,style:4},num(t.rules),num(t.count),{v:pct(t.rules,t.count),style:6},num(t.m.filter(p=>n(p.rules)>0).length),{v:pct(t.m.filter(p=>n(p.rules)>0).length,t.count),style:7}]),
+ [],[{v:'Rule counts describe newly created automations, not verified time savings.',style:8}]
+ ],[45,22,25,24,25,19]);
+ add('Raw Data',[
+ title('RAW DATA | ORIGINAL PARTICIPANT SUBMISSIONS'),
+ [{v:'Retained for audit and follow-up analysis; not required for management presentation.',style:8}],[],
+ head(['Name','Team','Status','Before items','After items','Emails deleted','Items reduction %','Before storage KB','After storage KB','Storage freed KB','Storage freed MB','Storage reduction %','Permanent rules','Created at','Completed at']),
+ ...people.map(p=>{const ok=complete(p),di=ok?n(p.beforeItems)-n(p.afterItems):null,dk=ok?n(p.beforeKb)-n(p.afterKb):null;return [
+ {v:p.name,style:4},{v:p.team,style:4},{v:ok?'Finished':'Before only',style:ok?9:10},num(p.beforeItems??null),num(ok?p.afterItems:null),num(di),{v:ok?pct(di,n(p.beforeItems)):null,style:7},num(p.beforeKb??null),num(ok?p.afterKb:null),num(dk),{v:dk===null?null:mbv(dk),style:6},{v:ok?pct(dk,n(p.beforeKb)):null,style:7},num(ok?p.rules:null),{v:p.createdAt||'',style:8},{v:p.completedAt||'',style:8}
+ ]})
+ ],[28,17,18,19,19,19,20,23,23,23,23,22,18,28,28]);
+ const xmlEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+ const col=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s};
+ const sheetXml=(sh)=>{
+  let lines=sh.rows.map((row,ri)=>`<row r="${ri+1}"${ri===0?' ht="32" customHeight="1"':''}>`+row.map((raw,ci)=>{
+   if(raw===undefined||raw===null)return '';
+   const o=typeof raw==='object'&&'v'in raw?raw:{v:raw,style:5};
+   if(o.v===null||o.v===undefined)return '';
+   const ref=col(ci)+(ri+1),style=o.style??5;
+   return typeof o.v==='number'&&Number.isFinite(o.v)?`<c r="${ref}" s="${style}"><v>${o.v}</v></c>`:`<c r="${ref}" s="${style}" t="inlineStr"><is><t>${xmlEsc(o.v)}</t></is></c>`;
+  }).join('')+'</row>').join('');
+  let cols=sh.widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('');
+  let filter=sh.name==='Raw Data'?`<autoFilter ref="A4:O${Math.max(4,sh.rows.length)}"/>`:sh.name==='Team Impact'?`<autoFilter ref="A4:N${Math.max(4,4+teams.length)}"/>`:'';
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane ySplit="${sh.name==='Raw Data'||sh.name==='Team Impact'?4:0}" topLeftCell="A${sh.name==='Raw Data'||sh.name==='Team Impact'?5:1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${cols}</cols><sheetData>${lines}</sheetData>${filter}<pageMargins left="0.3" right="0.3" top="0.5" bottom="0.5" header="0.2" footer="0.2"/></worksheet>`;
+ };
+ const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.00;[Red](#,##0.00);–"/><numFmt numFmtId="165" formatCode="0.0%;[Red](0.0%);–"/></numFmts><fonts count="5"><font><sz val="11"/><name val="Aptos"/></font><font><b/><sz val="17"/><color rgb="FFFFFFFF"/><name val="Aptos Display"/></font><font><b/><sz val="12"/><color rgb="FFFFFFFF"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/></font><font><b/><sz val="11"/><color rgb="FF12334A"/></font></fonts><fills count="7"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF102A4C"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF176F79"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF254E72"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEAF4F6"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCF3E9"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="11"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="2" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="3" fillId="4" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="4" fillId="5" borderId="0" xfId="0" applyFill="1"/><xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="6" borderId="0" xfId="0" applyNumberFormat="1" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="4" fillId="6" borderId="0" xfId="0" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="5" borderId="0" xfId="0" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+ const files={
+ '[Content_Types].xml':`<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`,
+ '_rels/.rels':`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+ 'xl/workbook.xml':`<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((sh,i)=>`<sheet name="${xmlEsc(sh.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`,
+ 'xl/_rels/workbook.xml.rels':`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
+ 'xl/styles.xml':styles
+ };
+ sheets.forEach((sh,i)=>files[`xl/worksheets/sheet${i+1}.xml`]=sheetXml(sh));
+ // Build a standards-compliant ZIP using stored (uncompressed) entries.
+ const enc=new TextEncoder(), chunks=[], central=[];let offset=0;
+ const crcTable=Array.from({length:256},(_,i)=>{let c=i;for(let j=0;j<8;j++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0});
+ const crc32=bytes=>{let c=0xffffffff;for(let b of bytes)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0};
+ const u16=(a,v)=>{a.push(v&255,(v>>>8)&255)},u32=(a,v)=>{u16(a,v);u16(a,v>>>16)};
+ Object.entries(files).forEach(([path,content])=>{
+  const name=enc.encode(path),data=enc.encode(content),crc=crc32(data),local=[];
+  u32(local,0x04034b50);u16(local,20);u16(local,0);u16(local,0);u16(local,0);u16(local,0);u32(local,crc);u32(local,data.length);u32(local,data.length);u16(local,name.length);u16(local,0);
+  chunks.push(new Uint8Array(local),name,data);
+  const c=[];u32(c,0x02014b50);u16(c,20);u16(c,20);u16(c,0);u16(c,0);u16(c,0);u16(c,0);u32(c,crc);u32(c,data.length);u32(c,data.length);u16(c,name.length);u16(c,0);u16(c,0);u16(c,0);u16(c,0);u32(c,0);u32(c,offset);central.push(new Uint8Array(c),name);
+  offset+=local.length+name.length+data.length;
+ });
+ const centralSize=central.reduce((a,b)=>a+b.length,0),end=[];
+ u32(end,0x06054b50);u16(end,0);u16(end,0);u16(end,Object.keys(files).length);u16(end,Object.keys(files).length);u32(end,centralSize);u32(end,offset);u16(end,0);
+ const blob=new Blob([...chunks,...central,new Uint8Array(end)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=`OPP_Data_Cleaning_Kaizen_Impact_Report_${reportDate}.xlsx`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
+function goHome(){screen='home';render()}function toBefore(){screen='before';render()}function toAfter(){screen='after';render()}function toReady(){screen='ready';render()}function editAfter(){screen='after';render()}async function toAdmin(){cancelPresentationCounter();try{await reload();screen='admin';render()}catch(e){showError(e)}}function fullScreen(){document.documentElement.requestFullscreen?.()}function render(){({home,before,ready,after,reveal,result,admin,present:presentation}[screen]||home)();window.scrollTo(0,0)}render();
 </script></body></html>
